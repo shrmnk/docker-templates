@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>solix2nut</Name>
+  <Repository>ghcr.io/shrmnk/solix2nut:latest</Repository>
+  <Registry>https://ghcr.io/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/shrmnk/solix2nut/issues</Support>
+  <Project>https://github.com/shrmnk/solix2nut</Project>
+  <Overview>The NUT bridge for Anker — with API and MCP support.&#xD;
+&#xD;
+Subscribes (read-only) to an Anker SOLIX C1000 Gen 2 (A1763) cloud MQTT stream and records readings in InfluxDB 2, serves a read-only HTTP API + MCP server, and can maintain a NUT dummy-ups file so upsd/upsmon see the station as a UPS.&#xD;
+&#xD;
+**Setup:**&#xD;
+1. Create an InfluxDB 2 bucket (45-day retention) + scoped token on your InfluxDB host first (see the repo README).&#xD;
+2. Fill in the Anker owner-account credentials, device serial, InfluxDB settings, and API_TOKEN below. Leave ALLOW_ACTIONS_I_KNOW_WHAT_I_AM_DOING empty (read-only default).&#xD;
+3. NUT output is opt-in: set NUT_ENABLED=true and NUT_DEV_FILE=/nut/anker.dev, and keep the NUT path mapping below.&#xD;
+4. API_HOST is set by the image (0.0.0.0, container-scoped); do not override it.&#xD;
+&#xD;
+No shutdown logic runs in this container; when NUT output is on, upsmon owns shutdown (separate authorisation).</Overview>
+  <Category>Tools: Status:Beta</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/shrmnk/solix2nut/main/site/icon.svg</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="API Port" Target="8080" Default="8080" Mode="tcp" Description="Read-only HTTP API + MCP over Streamable HTTP (token required on every request)." Type="Port" Display="always" Required="false" Mask="false">8080</Config>
+  <Config Name="Runtime data" Target="/app/data" Default="/mnt/user/appdata/solix2nut/data" Mode="rw" Description="Runtime data directory (chmod 700 in the image). Treat as secret storage." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/solix2nut/data</Config>
+  <Config Name="NUT output directory" Target="/nut" Default="/mnt/user/appdata/solix2nut/nut" Mode="rw" Description="Only when NUT_ENABLED=true. The dummy-ups .dev file is written here (NUT_DEV_FILE=/nut/anker.dev); the NUT driver on the host reads it." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/solix2nut/nut</Config>
+  <Config Name="Anker email" Target="ANKER_EMAIL" Default="" Mode="" Description="Anker owner-account email. Shared/member accounts receive no device data." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Anker password" Target="ANKER_PASSWORD" Default="" Mode="" Description="Anker owner-account password. Never logged or committed." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Anker country" Target="ANKER_COUNTRY" Default="" Mode="" Description="Country code for the Anker account, e.g. SG. Determines the cloud region endpoint." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Device serial" Target="ANKER_DEVICE_SN" Default="" Mode="" Description="Station serial, from the Anker app / device label. Never commit a real serial." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="InfluxDB URL" Target="INFLUXDB_URL" Default="" Mode="" Description="InfluxDB 2 base URL, e.g. http://&lt;influxdb-host&gt;:8086" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="InfluxDB token" Target="INFLUXDB_TOKEN" Default="" Mode="" Description="Scoped token with read/write access to the bucket only. Never logged or committed." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="InfluxDB org" Target="INFLUXDB_ORG" Default="" Mode="" Description="InfluxDB organisation." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="InfluxDB bucket" Target="INFLUXDB_BUCKET" Default="" Mode="" Description="Bucket created with the retention below." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="API token" Target="API_TOKEN" Default="" Mode="" Description="Long random bearer token for the read-only API / MCP over HTTP. Required on every request; empty denies all requests." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Retention days" Target="INFLUXDB_RETENTION_DAYS" Default="45" Mode="" Description="Configured retention, reported by /health next to the bucket-actual value. Changing it requires changing the bucket retention policy too." Type="Variable" Display="advanced" Required="false" Mask="false">45</Config>
+  <Config Name="API port (env)" Target="API_PORT" Default="8080" Mode="" Description="Port the API listens on inside the container." Type="Variable" Display="advanced" Required="false" Mask="false">8080</Config>
+  <Config Name="Min interval seconds" Target="POLLER_MIN_INTERVAL_SECONDS" Default="60" Mode="" Description="Sampling cap: at most one row per this interval." Type="Variable" Display="advanced" Required="false" Mask="false">60</Config>
+  <Config Name="Heartbeat seconds" Target="POLLER_HEARTBEAT_SECONDS" Default="900" Mode="" Description="Emit the latest reading even unchanged after this long without a write." Type="Variable" Display="advanced" Required="false" Mask="false">900</Config>
+  <Config Name="NUT enabled" Target="NUT_ENABLED" Default="false" Mode="" Description="Opt-in NUT dummy-ups .dev file writer. Requires NUT_DEV_FILE and the NUT path mapping." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="NUT dev file" Target="NUT_DEV_FILE" Default="" Mode="" Description="Absolute in-container path of the dummy-ups file, e.g. /nut/anker.dev. Required when NUT_ENABLED=true." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="NUT stale after seconds" Target="NUT_STALE_AFTER_SECONDS" Default="600" Mode="" Description="Silence (no decoded reading) after which the file is rewritten in place with the stale representation." Type="Variable" Display="advanced" Required="false" Mask="false">600</Config>
+  <Config Name="NUT low-battery threshold" Target="NUT_LB_THRESHOLD" Default="20" Mode="" Description="SOC percent below which LB is added to ups.status (strictly below)." Type="Variable" Display="advanced" Required="false" Mask="false">20</Config>
+  <Config Name="Webhook URLs" Target="WEBHOOK_URLS" Default="" Mode="" Description="Comma-separated webhook URLs. Empty = webhooks fully off. No secrets in URLs." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Webhook secret" Target="WEBHOOK_SECRET" Default="" Mode="" Description="HMAC-SHA256 signing secret for webhook payloads." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="HA MQTT broker URL" Target="HA_MQTT_BROKER_URL" Default="" Mode="" Description="Local MQTT broker URL for Home Assistant Discovery. Empty = HA output off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Relay MQTT broker URL" Target="RELAY_MQTT_BROKER_URL" Default="" Mode="" Description="Local MQTT broker URL for the telemetry-only relay. Empty = relay off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Actions gate" Target="ALLOW_ACTIONS_I_KNOW_WHAT_I_AM_DOING" Default="" Mode="" Description="Leave empty = read-only default. Enabled ONLY when exactly the string true (case-sensitive). See docs/actions.md before ever setting it." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
