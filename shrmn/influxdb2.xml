@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Influxdb2</Name>
+  <Repository>influxdb:2</Repository>
+  <Registry>https://hub.docker.com/_/influxdb/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/shrmnk/docker-templates/issues</Support>
+  <Project>https://influxdata.com/</Project>
+  <Overview>InfluxDB 2.x is an open source time series database with no external dependencies. It is useful for recording metrics, events, and performing analytics.&#xD;
+&#xD;
+InfluxDB 2.x ONLY. The image is pinned to influxdb:2: InfluxDB 3 is a different engine, and the pin prevents a silent major-version jump. This template maps only the InfluxDB 2 data path and exposes only port 8086.</Overview>
+  <Description>InfluxDB 2.x time series database.&#xD;
+&#xD;
+This template is for InfluxDB 2.x only. It pins the image to influxdb:2, maps a single data volume to /var/lib/influxdb2 (the InfluxDB 2 data path; the InfluxDB 1.x path /var/lib/influxdb is dead under version 2 and strands data inside the container), and exposes only port 8086, which serves both the Web UI and the HTTP API (the version 1 admin interface on port 8083 was removed in version 2).&#xD;
+&#xD;
+Upgraders: if your data was previously stored under the db2 subdirectory (the layout of the older community template), move its contents up one level into the data directory before starting this container, or keep the old host path as the Data mapping.</Description>
+  <Category>Network:Management Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8086]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/influxdb2.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/pootzko/InfluxData.Net/master/nuget-icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="HTTP API / Web UI" Target="8086" Default="8086" Mode="tcp" Description="InfluxDB 2 HTTP API and web UI port." Type="Port" Display="always" Required="true" Mask="false">8086</Config>
+  <Config Name="Data" Target="/var/lib/influxdb2" Default="/mnt/user/appdata/influxdb" Mode="rw" Description="Persistent data storage location (InfluxDB 2 path). InfluxDB 2.x only." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/influxdb</Config>
+</Container>

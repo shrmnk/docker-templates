@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>
+    Docker application templates maintained by shrmnk for use with Unraid
+    Community Applications: solix2nut (NUT bridge for Anker SOLIX) and
+    Influxdb2 (InfluxDB 2.x with the correct data path and image pin).
+    For support, please open an issue on the GitHub repository.
+  </Profile>
+  <WebPage>https://github.com/shrmnk/docker-templates</WebPage>
+</CommunityApplications>
