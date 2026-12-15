@@ -2,6 +2,7 @@
 <Container version="2">
   <Name>teslamate-mcp</Name>
   <Repository>ghcr.io/cobanov/teslamate-mcp:0.17.1</Repository>
+  <Icon>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/teslamate-mcp.png</Icon>
   <Registry>https://github.com/cobanov/teslamate-mcp/pkgs/container/teslamate-mcp</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
