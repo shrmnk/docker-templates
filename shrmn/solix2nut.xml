@@ -23,7 +23,7 @@ No shutdown logic runs in this container; when NUT output is on, upsmon owns shu
   <Category>Tools: Status:Beta</Category>
   <WebUI/>
   <TemplateURL/>
-  <Icon>https://raw.githubusercontent.com/shrmnk/solix2nut/main/site/icon.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/shrmnk/solix2nut/main/site/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
