@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>solix2nut</Name>
-  <Repository>ghcr.io/shrmnk/solix2nut:0.6.0</Repository>
+  <Repository>ghcr.io/shrmnk/solix2nut:latest</Repository>
   <Registry>https://ghcr.io/</Registry>
   <Network>bridge</Network>
   <MyIP/>
