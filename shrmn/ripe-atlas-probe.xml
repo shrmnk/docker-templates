@@ -13,7 +13,7 @@
   <Category/>
   <WebUI/>
   <TemplateURL/>
-  <Icon>https://www.netdata.cloud/img/ripe.png</Icon>
+  <Icon>https://raw.githubusercontent.com/shrmnk/docker-templates/master/images/ripe-atlas-probe-icon.png</Icon>
   <ExtraParams>--cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID --cap-add=DAC_OVERRIDE --cap-add=NET_RAW</ExtraParams>
   <PostArgs/>
   <CPUset/>
