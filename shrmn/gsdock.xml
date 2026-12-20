@@ -16,7 +16,7 @@ The WebUI credentials are the same as your GoodSync Connect account credentials 
   <Category>Backup: Status:Beta</Category>
   <WebUI>http://[IP]:[PORT:11000]/</WebUI>
   <TemplateURL/>
-  <Icon>https://lh5.ggpht.com/wKQx6--IZ50yitxPX24gbsO2rrehdaGNw9J4rHceHlwNPFrNY7CfCO3UDQub7GrsQr4=w300</Icon>
+  <Icon>https://raw.githubusercontent.com/shrmnk/docker-templates/master/images/gsdock-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <DateInstalled>1538765446</DateInstalled>
