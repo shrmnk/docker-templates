@@ -34,7 +34,7 @@
   <Requires>- Publicly Routable address&#xD;
 - More than or equal to 1gbps symmetric connection&#xD;
 - Router capable of port forwarding</Requires>
-  <Config Name="API Key" Target="API_KEY" Default="" Mode="" Description="MUST be provided - See description for instructions." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="API Key" Target="API_KEY" Default="" Mode="" Description="MUST be provided - See description for instructions." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Port" Target="8050" Default="8050" Mode="tcp" Description="You'll need to forward this port to be publicly-accessible" Type="Port" Display="always" Required="false" Mask="false">8050</Config>
   <Config Name="Directory Server URL" Target="DIRECTORY_SERVER_URL" Default="wss://sp-dir.uwn.com/connect" Mode="" Description="Leave as default unless you know what you are doing" Type="Variable" Display="advanced" Required="true" Mask="false">wss://sp-dir.uwn.com/connect</Config>
   <Config Name="com.centurylinklabs.watchtower.enable" Target="com.centurylinklabs.watchtower.enable" Default="false" Mode="" Description="Is v2tec/watchtower enabled?" Type="Label" Display="advanced" Required="true" Mask="false">false</Config>
