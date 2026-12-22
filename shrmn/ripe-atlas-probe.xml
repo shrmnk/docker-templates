@@ -12,7 +12,7 @@
   <Overview>This is the RIPE Atlas software probe packaged as a Docker image.</Overview>
   <Category/>
   <WebUI/>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/ripe-atlas-probe.xml</TemplateURL>
   <Icon>https://www.netdata.cloud/img/ripe.png</Icon>
   <ExtraParams>--cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID --cap-add=DAC_OVERRIDE --cap-add=NET_RAW</ExtraParams>
   <PostArgs/>

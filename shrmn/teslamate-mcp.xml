@@ -12,7 +12,7 @@
   <Overview>Model Context Protocol (MCP) server that exposes the TeslaMate PostgreSQL database to AI assistants over streamable HTTP. 77 tools, 12 prompts. Adapted from the upstream community template: image pinned to 0.17.1, REPORT_TIMEZONE Asia/Singapore, MAP_TILES false, charging-cost writes ENABLED (set_charging_cost only, column-scoped DB grant). Endpoint: http://[IP]:[PORT:8888]/mcp - Health: http://[IP]:[PORT:8888]/health. Protect the endpoint with AUTH_TOKEN (bearer token) before exposing it; this deployment serves it tailnet-only via Tailscale Serve. Requires a running TeslaMate and PostgreSQL stack.</Overview>
   <Category>Tools:</Category>
   <WebUI>http://[IP]:[PORT:8888]/health</WebUI>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/teslamate-mcp.xml</TemplateURL>
   <Icon/>
   <ExtraParams/>
   <PostArgs/>

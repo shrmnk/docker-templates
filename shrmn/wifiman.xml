@@ -23,7 +23,7 @@
 10. Enjoy!</Overview>
   <Category/>
   <WebUI/>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/wifiman.xml</TemplateURL>
   <Icon>https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/77/70/ed77706b-bbe9-244f-f9fd-882be650ab95/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/540x540bb.jpg</Icon>
   <ExtraParams/>
   <PostArgs/>
