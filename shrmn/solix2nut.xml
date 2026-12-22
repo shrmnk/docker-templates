@@ -22,7 +22,7 @@ Subscribes (read-only) to an Anker SOLIX C1000 Gen 2 (A1763) cloud MQTT stream a
 No shutdown logic runs in this container; when NUT output is on, upsmon owns shutdown (separate authorisation).</Overview>
   <Category>Tools: Status:Beta</Category>
   <WebUI/>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/shrmnk/docker-templates/master/shrmn/solix2nut.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/shrmnk/solix2nut/main/site/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
